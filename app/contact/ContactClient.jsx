@@ -101,23 +101,36 @@ Contact: ${phone}`;
           <div className="bg-white p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
             <Phone className="mx-auto text-[#C8102E] mb-3" size={32} />
             <h3 className="font-semibold text-lg mb-2">Phone Number</h3>
-            <p>+91-9990730939</p>
+            <a href="tel:+919990730939" className="hover:text-[#C8102E]">
+              +91-9990730939
+            </a>
 
           </div>
 
           <div className="bg-white p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
             <Mail className="mx-auto text-[#C8102E] mb-3" size={32} />
             <h3 className="font-semibold text-lg mb-2">Email Address</h3>
-            <p>sales.vands5@gmail.com</p>
+            <a
+              href="mailto:sales.vands5@gmail.com"
+              className="hover:text-[#C8102E]"
+            >
+              sales.vands5@gmail.com
+            </a>
           </div>
 
           <div className="bg-white p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
             <MapPin className="mx-auto text-[#C8102E] mb-3" size={32} />
             <h3 className="font-semibold text-lg mb-2">Address</h3>
-            <p className="text-sm text-gray-600">
-              KH No - 82/11/1 First Floor Near Mahindra Service Center Firni Road , Mundka  <br />
+            <a
+              href="https://www.google.com/maps?cid=6309924556051321072&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-gray-600 hover:text-[#C8102E]"
+            >
+              KH No - 82/11/1 First Floor Near Mahindra Service Center Firni Road , Mundka{" "}
+              <br />
               New Delhi - 110041
-            </p>
+            </a>
           </div>
 
         </div>
