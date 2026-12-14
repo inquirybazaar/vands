@@ -1,17 +1,16 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
-import { ArrowLeft, ArrowRight, X, ZoomIn } from "lucide-react";
+import { ArrowLeft, ArrowRight, ZoomIn } from "lucide-react";
+import Enquiry from "@/components/Enquiry";
 
 import "swiper/css";
 import "swiper/css/navigation";
 
 const categories = [
-   
     {
         id: 2,
         name: "Airless Wall Putty Spray Machines",
@@ -33,7 +32,7 @@ const categories = [
         img: "/cat/kerb-removebg-preview.webp",
         hoverImg: "/22.webp",
     },
-     {
+    {
         id: 1,
         name: "Eco Pro Plus",
         products: 30,
@@ -58,7 +57,6 @@ const categories = [
 
 export default function CategorySection() {
     const [selectedCategory, setSelectedCategory] = useState(null);
-    const [activeImage, setActiveImage] = useState("hoverImg");
 
     useEffect(() => {
         if (!selectedCategory) return;
@@ -80,12 +78,11 @@ export default function CategorySection() {
         };
     }, [selectedCategory]);
 
-    const openModal = (category) => {
+    const openInquiry = (category) => {
         setSelectedCategory(category);
-        setActiveImage("hoverImg");
     };
 
-    const closeModal = () => {
+    const closeInquiry = () => {
         setSelectedCategory(null);
     };
 
@@ -96,12 +93,10 @@ export default function CategorySection() {
                 className="overflow-hidden bg-white py-10 sm:py-12 lg:py-15"
             >
                 <div className="mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-12">
-                    {/* Heading */}
                     <div className="mb-5 flex flex-col items-start gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <div className="mb-2 flex items-center gap-3">
                                 <span className="h-[2px] w-8 bg-[#c8102e]" />
-
                                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#c8102e]">
                                     Our Collection
                                 </span>
@@ -109,11 +104,12 @@ export default function CategorySection() {
 
                             <h2 className="text-[28px] font-bold leading-tight tracking-[-0.04em] text-[#111111] sm:text-4xl lg:text-5xl">
                                 Explore Our{" "}
-                                <span className="text-[#c8102e]">Categories</span>
+                                <span className="text-[#c8102e]">
+                                    Categories
+                                </span>
                             </h2>
                         </div>
 
-                        {/* Swiper Navigation */}
                         <div className="flex shrink-0 items-center gap-2">
                             <button
                                 type="button"
@@ -133,7 +129,6 @@ export default function CategorySection() {
                         </div>
                     </div>
 
-                    {/* Category Slider */}
                     <Swiper
                         modules={[Navigation, Autoplay]}
                         spaceBetween={12}
@@ -169,13 +164,15 @@ export default function CategorySection() {
                         className="category-swiper"
                     >
                         {categories.map((category) => (
-                            <SwiperSlide key={category.id} className="!h-auto">
+                            <SwiperSlide
+                                key={category.id}
+                                className="!h-auto"
+                            >
                                 <button
                                     type="button"
-                                    onClick={() => openModal(category)}
+                                    onClick={() => openInquiry(category)}
                                     className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left transition-all duration-300 hover:border-[#c8102e]/40 hover:shadow-[0_10px_30px_rgba(0,0,0,0.07)]"
                                 >
-                                    {/* Category Image */}
                                     <div className="relative aspect-square w-full overflow-hidden bg-[#f8f8f8]">
                                         <Image
                                             src={category.hoverImg}
@@ -193,15 +190,13 @@ export default function CategorySection() {
                                             className="object-contain p-3 opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 sm:p-5"
                                         />
 
-                                        {/* Zoom Icon */}
                                         <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#111111] shadow-sm transition-colors group-hover:bg-[#c8102e] group-hover:text-white">
                                             <ZoomIn size={16} />
                                         </span>
                                     </div>
 
-                                    {/* Category Details */}
                                     <div className="flex w-full flex-1 flex-col items-center justify-center gap-1 border-t border-neutral-100 px-2 py-2 text-center sm:px-4">
-                                        <h3 className="line-clamp-2 min-h-[36px] text-xs items-center font-bold leading-[18px] text-[#111111] transition-colors group-hover:text-[#c8102e] sm:text-sm">
+                                        <h3 className="line-clamp-2 min-h-[36px] items-center text-xs font-bold leading-[18px] text-[#111111] transition-colors group-hover:text-[#c8102e] sm:text-sm">
                                             {category.name}
                                         </h3>
                                     </div>
@@ -212,55 +207,11 @@ export default function CategorySection() {
                 </div>
             </section>
 
-            {/* Image Preview Modal */}
-            {selectedCategory && (
-                <div
-                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-                    role="presentation"
-                    onMouseDown={(event) => {
-                        if (event.target === event.currentTarget) {
-                            closeModal();
-                        }
-                    }}
-                >
-                    <div
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="category-modal-title"
-                        className="relative w-full max-w-[750px] overflow-hidden rounded-2xl bg-white shadow-2xl"
-                    >
-                        {/* Modal Header */}
-                        <div className="flex items-center justify-between gap-4 border-b border-neutral-100 px-5 py-4">
-                            <h3
-                                id="category-modal-title"
-                                className="text-base font-bold text-[#111111] sm:text-xl"
-                            >
-                                {selectedCategory.name}
-                            </h3>
-
-                            <button
-                                type="button"
-                                onClick={closeModal}
-                                aria-label="Close image preview"
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3f3f3] text-[#111111] transition-colors hover:bg-[#c8102e] hover:text-white"
-                            >
-                                <X size={20} />
-                            </button>
-                        </div>
-
-                        {/* Large Image */}
-                        <div className="relative h-[300px] w-full bg-[#f8f8f8] sm:h-[450px]">
-                            <Image
-                                src={selectedCategory[activeImage]}
-                                alt={selectedCategory.name}
-                                fill
-                                sizes="(max-width: 640px) 100vw, 750px"
-                                className="object-contain p-5 sm:p-8"
-                            />
-                        </div>
-                    </div>
-                </div>
-            )}
+            <Enquiry
+                isOpen={Boolean(selectedCategory)}
+                onClose={closeInquiry}
+                selectedProduct={selectedCategory?.name || ""}
+            />
         </>
     );
 }

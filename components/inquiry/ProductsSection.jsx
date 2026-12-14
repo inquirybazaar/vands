@@ -13,6 +13,7 @@ import {
     Loader2,
     Send,
 } from "lucide-react";
+import Enquiry from "@/components/Enquiry";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 
@@ -362,6 +363,8 @@ Contact: ${form.phone}`;
 
 
 export default function ProductsSection() {
+    const [selectedProduct, setSelectedProduct] = useState("");
+
     return (
         <section
             id="our-products"
@@ -425,7 +428,7 @@ export default function ProductsSection() {
                             nextEl: ".featured-next",
                         }}
                         autoplay={{
-                            delay: 4500,
+                            delay: 2000,
                             disableOnInteraction: false,
                             pauseOnMouseEnter: true,
                         }}
@@ -539,8 +542,9 @@ export default function ProductsSection() {
                     >
                         {otherProducts.map((product) => (
                             <SwiperSlide key={product.id} className="!h-auto">
-                                <Link
-                                    href={`/products/${product.id}`}
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedProduct(product.name)}
                                     className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#eeeeee] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#DC2626]/50 hover:shadow-[0_12px_35px_rgba(0,0,0,0.08)] sm:rounded-xl"
                                 >
                                     <div className="relative aspect-square w-full overflow-hidden bg-[#f8f8f8]">
@@ -557,12 +561,18 @@ export default function ProductsSection() {
                                             {product.name}
                                         </h4>
                                     </div>
-                                </Link>
+                                </button>
                             </SwiperSlide>
                         ))}
                     </Swiper>
                 </div>
             </div >
+
+            <Enquiry
+                isOpen={Boolean(selectedProduct)}
+                onClose={() => setSelectedProduct("")}
+                selectedProduct={selectedProduct}
+            />
         </section >
     );
 }
