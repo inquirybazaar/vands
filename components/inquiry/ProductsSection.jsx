@@ -11,6 +11,7 @@ import {
     ArrowRight,
     CheckCircle2,
     Loader2,
+    MessageCircle,
     Send,
 } from "lucide-react";
 import Enquiry from "@/components/Enquiry";
@@ -137,6 +138,14 @@ const quoteInitialForm = {
     product: "",
     message: "",
 };
+
+const whatsappNumber = "919990730939";
+
+function getWhatsAppInquiryUrl(productName) {
+    const message = `Hi, I am interested in ${productName}. Please provide more details.`;
+
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 function QuoteForm({ productName }) {
     const [form, setForm] = useState({
@@ -350,39 +359,69 @@ Contact: ${form.phone}`;
     );
 }
 
-function FeaturedCard({ product, showQuoteForm = false }) {
+function FeaturedCard({
+    product,
+    showQuoteForm = false,
+    onInquiry,
+}) {
     return (
         <div className="grid overflow-hidden rounded-xl border border-neutral-200 bg-[#f8f8f8] transition-all duration-300 hover:border-[#DC2626]/50 hover:shadow-[0_18px_55px_rgba(0,0,0,0.10)] sm:rounded-2xl md:grid-cols-3">
-            <Link
-                href={`/products/${product.id}`}
-                className="group grid md:col-span-2 md:grid-cols-2"
-            >
-                <div className="relative min-h-[370px] overflow-hidden bg-[#f8f8f8] sm:min-h-[340px] md:min-h-[460px]">
+            <div className="grid md:col-span-2 md:grid-cols-2">
+                <Link
+                    href={`/products/${product.id}`}
+                    className="group relative min-h-[370px] overflow-hidden bg-[#f8f8f8] sm:min-h-[340px] md:min-h-[460px]"
+                >
                     <Image
                         src={product.image}
                         alt={product.name}
                         fill
                         sizes="(max-width: 767px) 100vw, 58vw"
-                        className="object-cover transition-transform duration-500 scale-[1.03] md:object-contain"
+                        className="object-cover transition-transform duration-500 scale-[1.03] group-hover:scale-[1.08] md:object-contain"
                     />
-                </div>
+                </Link>
 
                 <div className="flex flex-col justify-center p-5 sm:p-10 lg:p-14">
-                    <span className="mb-3 w-fit rounded-full bg-[#DC2626]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mb-4 sm:px-4 sm:py-2 sm:text-xs">
-                        {product.category}
-                    </span>
-                    <h4 className="text-xl font-bold leading-tight text-[#111111] sm:text-3xl lg:text-4xl">
-                        {product.name}
-                    </h4>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600 sm:mt-4 sm:text-base sm:leading-7">
-                        {product.description}
-                    </p>
-                    <span className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mt-7 sm:text-sm">
-                        View Product
-                        <ArrowRight size={18} />
-                    </span>
+                    <Link
+                        href={`/products/${product.id}`}
+                        className="group/product"
+                    >
+                        <span className="mb-3 w-fit rounded-full bg-[#DC2626]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mb-4 sm:px-4 sm:py-2 sm:text-xs">
+                            {product.category}
+                        </span>
+                        <h4 className="text-xl mt-2 font-bold leading-tight text-[#111111] transition-colors group-hover/product:text-[#DC2626] sm:text-3xl lg:text-4xl">
+                            {product.name}
+                        </h4>
+                        <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600 sm:mt-4 sm:text-base sm:leading-7">
+                            {product.description}
+                        </p>
+                        <span className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mt-7 sm:text-sm">
+                            View Product
+                            <ArrowRight size={18} />
+                        </span>
+                    </Link>
+
+                    <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7">
+                        <button
+                            type="button"
+                            onClick={onInquiry}
+                            className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-3 text-xs font-bold text-white transition-colors hover:bg-[#111111] sm:text-sm"
+                        >
+                            <Send size={16} />
+                            Inquiry
+                        </button>
+                        <a
+                            href={getWhatsAppInquiryUrl(product.name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`WhatsApp inquiry for ${product.name}`}
+                            className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-green-500 bg-white px-3 text-xs font-bold text-green-500 transition-colors hover:bg-green-600 hover:text-white sm:text-sm"
+                        >
+                            <MessageCircle size={16} />
+                            WhatsApp Inquiry
+                        </a>
+                    </div>
                 </div>
-            </Link>
+            </div>
 
             {showQuoteForm && <QuoteForm productName={product.name} />}
         </div>
@@ -393,6 +432,10 @@ function FeaturedCard({ product, showQuoteForm = false }) {
 
 export default function ProductsSection() {
     const [selectedProduct, setSelectedProduct] = useState("");
+
+    const openInquiry = (productName) => {
+        setSelectedProduct(productName);
+    };
 
     return (
         <section
@@ -454,6 +497,7 @@ export default function ProductsSection() {
                             <FeaturedCard
                                 key={product.id}
                                 product={product}
+                                onInquiry={() => openInquiry(product.name)}
                             />
                         ))}
                     </div>
@@ -479,6 +523,9 @@ export default function ProductsSection() {
                                     <FeaturedCard
                                         product={product}
                                         showQuoteForm
+                                        onInquiry={() =>
+                                            openInquiry(product.name)
+                                        }
                                     />
                                 </SwiperSlide>
                             ))}
