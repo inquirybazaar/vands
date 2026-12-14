@@ -90,18 +90,8 @@ const otherProducts = [
         image: "/cat/Products/airless-painting-machine/GALAXY.webp",
         category: "wall-putty-spray-machines",
     },
-    {
-        id: "v9-model",
-        name: "Electric Paint Machine",
-        image: "/prods/v9-model.webp",
-        category: "wall-putty-spray-machines",
-    },
-    {
-        id: "galaxy-plus",
-        name: "Wall Puty Spray Machine",
-        image: "/cat/Products/airless-painting-machine/GALAXY PLUS.webp",
-        category: "heavy-duty-industrial-application",
-    },
+   
+   
     {
         id: "professional",
         name: "Pneumatic Airless Paint Sprayer",
@@ -509,7 +499,7 @@ export default function ProductsSection() {
                     <Swiper
                         modules={[Navigation, Autoplay]}
                         spaceBetween={12}
-                        slidesPerView={1.15}
+                        slidesPerView={2}
                         navigation={{
                             prevEl: ".other-prev",
                             nextEl: ".other-next",
