@@ -22,7 +22,7 @@ export default function InquiryBanner() {
             {/* Desktop Banner */}
             <div className="relative hidden w-full md:block">
                 <Image
-                    src="/inquiry-banner-1.webp"
+                    src="/inquiry-1.webp"
                     alt="Vands Engineering Solutions - Airless Painting Machines"
                     width={1900}
                     height={700}
@@ -35,7 +35,7 @@ export default function InquiryBanner() {
             {/* Mobile Banner */}
             <div className="relative w-full md:hidden">
                 <Image
-                    src="/inquiry-banner-2.webp"
+                    src="/inquiry-2.webp"
                     alt="Vands Engineering Solutions - Painting Machines"
                     width={300}
                     height={500}
