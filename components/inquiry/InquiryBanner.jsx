@@ -17,12 +17,12 @@ export default function InquiryBanner() {
     )}`;
 
     return (
-        <section className="relative mt-[106px] w-full overflow-hidden bg-black sm:mt-[156px] md:mt-[134px]">
+        <section className="relative mt-[105px] w-full overflow-hidden bg-black sm:mt-[135px] ">
 
             {/* Desktop Banner */}
             <div className="relative hidden w-full md:block">
                 <Image
-                    src="/inquiry-desktop2.jpg"
+                    src="/inquiry-banner-1.webp"
                     alt="Vands Engineering Solutions - Airless Painting Machines"
                     width={1900}
                     height={700}
@@ -35,7 +35,7 @@ export default function InquiryBanner() {
             {/* Mobile Banner */}
             <div className="relative w-full md:hidden">
                 <Image
-                    src="/2.jpg"
+                    src="/inquiry-banner-2.webp"
                     alt="Vands Engineering Solutions - Painting Machines"
                     width={300}
                     height={500}

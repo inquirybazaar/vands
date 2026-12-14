@@ -21,11 +21,11 @@ const navLinks = [
 ];
 
 const marqueeItems = [
-    "Premium Airless Painting Machines",
-    "Industrial Painting Solutions",
+    "Kerb Painting Machine",
+    "Polyurethane Spray Machine",
     "13+ Years of Experience",
-    "Quality & Performance",
-    "Get Your Best Quote Today",
+     "Kerb Painting Machine",
+    "Polyurethane Spray Machine",,
 ];
 
 const phone = "919990730939";

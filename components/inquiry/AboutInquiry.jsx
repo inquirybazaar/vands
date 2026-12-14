@@ -35,6 +35,11 @@ const stats = [
     },
 ];
 
+const products = [
+    "Kerb Painting Machine",
+    "Polyurethane Spray Machine",
+];
+
 const initialForm = {
     name: "",
     email: "",
@@ -173,10 +178,10 @@ Contact: ${phone}`;
 
                         {/* Heading */}
                         <h2 className="text-[clamp(26px,6.5vw,34px)] font-bold leading-[1.2] tracking-[-0.04em] text-[#111111] sm:text-[38px] lg:text-[44px] lg:leading-[1.15]">
-                            Leading Airless Painting Machine{" "}
+                            Leading Kerb Painting & Polyurethane Spray Machine{" "}
 
                             <span className="text-[#DC2626] sm:block">
-                                Manufacturer & Wholesaler.
+                                Manufacturer & Supplier.
                             </span>
                         </h2>
 
@@ -188,26 +193,24 @@ Contact: ${phone}`;
                                 <strong className="font-semibold text-[#111111]">
                                     Vands Engineering Solutions
                                 </strong>
-                                , we are recognized as a premier Airless
-                                Painting Machine Manufacturer, offering
-                                cutting-edge solutions designed to deliver
-                                superior performance, efficiency, and durability.
+                                , we specialize in Kerb Painting Machines and
+                                Polyurethane Spray Machines, offering advanced
+                                equipment designed for precision, efficiency,
+                                durability, and reliable performance.
                             </p>
 
                             <p className="hidden sm:block">
-                                With years of industry expertise, we have
-                                established ourselves as a reliable Airless
-                                Painting Machine Wholesaler and supplier,
-                                catering to diverse industrial, commercial,
-                                and construction needs across the market.
+                                Our Kerb Painting Machines are designed for efficient
+                                and uniform painting of road kerbs, highway dividers,
+                                medians, and roadside infrastructure, helping improve
+                                productivity and reduce manual effort.
                             </p>
 
                             <p className="hidden sm:block">
-                                Our advanced Airless Painting Machines are
-                                engineered to provide smooth, uniform coating
-                                with high transfer efficiency, reducing paint
-                                wastage and ensuring a professional finish
-                                every time.
+                                Our Polyurethane Spray Machines provide reliable
+                                spraying solutions for insulation, protective coatings,
+                                and industrial applications, supporting consistent
+                                material application and professional finishing.
                             </p>
 
                         </div>
@@ -268,8 +271,8 @@ Contact: ${phone}`;
                             </span>
 
                             <p className="text-xs font-medium leading-5 text-neutral-600 sm:text-sm">
-                                Quality Equipment. Reliable Performance.
-                                Lasting Solutions.
+                                Precision Painting. Advanced Spraying.
+                                Reliable Performance.
                             </p>
 
                         </div>
@@ -306,9 +309,13 @@ Contact: ${phone}`;
                                 <h3 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[36px]">
                                     Get Your{" "}
                                     <span className="text-[#ef4444]">
-                                        Best Quote.
+                                        Machine Quote.
                                     </span>
                                 </h3>
+                                <p className="mt-2 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                                    Connect with us for product specifications, pricing,
+                                    and machine requirements.
+                                </p>
 
                             </div>
                         </div>
@@ -384,25 +391,11 @@ Contact: ${phone}`;
                                             Select a Product
                                         </option>
 
-                                        <option value="Airless Painting Machine">
-                                            Airless Painting Machine
-                                        </option>
-
-                                        <option value="Electric Airless Paint Sprayer">
-                                            Electric Airless Paint Sprayer
-                                        </option>
-
-                                        <option value="Industrial Painting Equipment">
-                                            Industrial Painting Equipment
-                                        </option>
-
-                                        <option value="Painting Machine Accessories">
-                                            Painting Machine Accessories
-                                        </option>
-
-                                        <option value="Other">
-                                            Other
-                                        </option>
+                                        {products.map((product) => (
+                                            <option key={product} value={product}>
+                                                {product}
+                                            </option>
+                                        ))}
                                     </select>
 
                                 </div>
