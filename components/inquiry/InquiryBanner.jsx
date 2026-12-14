@@ -35,7 +35,7 @@ export default function InquiryBanner() {
             {/* Mobile Banner */}
             <div className="relative w-full md:hidden">
                 <Image
-                    src="/inquiry-2.webp"
+                    src="/mob232.webp"
                     alt="Vands Engineering Solutions - Painting Machines"
                     width={300}
                     height={500}

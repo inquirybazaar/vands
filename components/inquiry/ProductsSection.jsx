@@ -350,6 +350,45 @@ Contact: ${form.phone}`;
     );
 }
 
+function FeaturedCard({ product, showQuoteForm = false }) {
+    return (
+        <div className="grid overflow-hidden rounded-xl border border-neutral-200 bg-[#f8f8f8] transition-all duration-300 hover:border-[#DC2626]/50 hover:shadow-[0_18px_55px_rgba(0,0,0,0.10)] sm:rounded-2xl md:grid-cols-3">
+            <Link
+                href={`/products/${product.id}`}
+                className="group grid md:col-span-2 md:grid-cols-2"
+            >
+                <div className="relative min-h-[370px] overflow-hidden bg-[#f8f8f8] sm:min-h-[340px] md:min-h-[460px]">
+                    <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="(max-width: 767px) 100vw, 58vw"
+                        className="object-cover transition-transform duration-500 scale-[1.03] md:object-contain"
+                    />
+                </div>
+
+                <div className="flex flex-col justify-center p-5 sm:p-10 lg:p-14">
+                    <span className="mb-3 w-fit rounded-full bg-[#DC2626]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mb-4 sm:px-4 sm:py-2 sm:text-xs">
+                        {product.category}
+                    </span>
+                    <h4 className="text-xl font-bold leading-tight text-[#111111] sm:text-3xl lg:text-4xl">
+                        {product.name}
+                    </h4>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600 sm:mt-4 sm:text-base sm:leading-7">
+                        {product.description}
+                    </p>
+                    <span className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mt-7 sm:text-sm">
+                        View Product
+                        <ArrowRight size={18} />
+                    </span>
+                </div>
+            </Link>
+
+            {showQuoteForm && <QuoteForm productName={product.name} />}
+        </div>
+    );
+}
+
 
 
 export default function ProductsSection() {
@@ -392,7 +431,7 @@ export default function ProductsSection() {
                             </h3>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="hidden shrink-0 items-center gap-2 md:flex">
                             <button
                                 type="button"
                                 aria-label="Previous featured product"
@@ -410,60 +449,41 @@ export default function ProductsSection() {
                         </div>
                     </div>
 
-                    <Swiper
-                        modules={[Navigation, Autoplay]}
-                        slidesPerView={1}
-                        navigation={{
-                            prevEl: ".featured-prev",
-                            nextEl: ".featured-next",
-                        }}
-                        autoplay={{
-                            delay: 2000,
-                            disableOnInteraction: false,
-                            pauseOnMouseEnter: true,
-                        }}
-                        loop={true}
-                        className="featured-products-swiper"
-                    >
+                    <div className="space-y-4 md:hidden">
                         {featuredProducts.map((product) => (
-                            <SwiperSlide key={product.id}>
-                                <div className="grid overflow-hidden rounded-xl border border-neutral-200 bg-[#f8f8f8] transition-all duration-300 hover:border-[#DC2626]/50 hover:shadow-[0_18px_55px_rgba(0,0,0,0.10)] sm:rounded-2xl md:grid-cols-3">
-                                    <Link
-                                        href={`/products/${product.id}`}
-                                        className="group grid md:col-span-2 md:grid-cols-2"
-                                    >
-                                        <div className="relative min-h-[370px] overflow-hidden bg-[#f8f8f8] sm:min-h-[340px] md:min-h-[460px]">
-                                            <Image
-                                                src={product.image}
-                                                alt={product.name}
-                                                fill
-                                                sizes="(max-width: 767px) 100vw, 58vw"
-                                                className="object-cover transition-transform duration-500 scale-[1.03] md:object-contain"
-                                            />
-                                        </div>
-
-                                        <div className="flex flex-col justify-center p-5 sm:p-10 lg:p-14">
-                                            <span className="mb-3 w-fit rounded-full bg-[#DC2626]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mb-4 sm:px-4 sm:py-2 sm:text-xs">
-                                                {product.category}
-                                            </span>
-                                            <h4 className="text-xl font-bold leading-tight text-[#111111] sm:text-3xl lg:text-4xl">
-                                                {product.name}
-                                            </h4>
-                                            <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600 sm:mt-4 sm:text-base sm:leading-7">
-                                                {product.description}
-                                            </p>
-                                            <span className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#DC2626] sm:mt-7 sm:text-sm">
-                                                View Product
-                                                <ArrowRight size={18} />
-                                            </span>
-                                        </div>
-                                    </Link>
-
-                                    <QuoteForm productName={product.name} />
-                                </div>
-                            </SwiperSlide>
+                            <FeaturedCard
+                                key={product.id}
+                                product={product}
+                            />
                         ))}
-                    </Swiper>
+                    </div>
+
+                    <div className="hidden md:block">
+                        <Swiper
+                            modules={[Navigation, Autoplay]}
+                            slidesPerView={1}
+                            navigation={{
+                                prevEl: ".featured-prev",
+                                nextEl: ".featured-next",
+                            }}
+                            autoplay={{
+                                delay: 2000,
+                                disableOnInteraction: false,
+                                pauseOnMouseEnter: true,
+                            }}
+                            loop={true}
+                            className="featured-products-swiper"
+                        >
+                            {featuredProducts.map((product) => (
+                                <SwiperSlide key={product.id}>
+                                    <FeaturedCard
+                                        product={product}
+                                        showQuoteForm
+                                    />
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+                    </div>
                 </div>
 
                 {/* Other Products */}
