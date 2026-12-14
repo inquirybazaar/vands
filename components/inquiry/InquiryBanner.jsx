@@ -17,7 +17,7 @@ export default function InquiryBanner() {
     )}`;
 
     return (
-        <section className="relative mt-[105px] w-full overflow-hidden bg-black md:mt-20">
+        <section className="relative mt-[106px] w-full overflow-hidden bg-black sm:mt-[156px] md:mt-[134px]">
 
             {/* Desktop Banner */}
             <div className="relative hidden w-full md:block">
@@ -84,14 +84,14 @@ export default function InquiryBanner() {
                 </div>
 
                 {/* Mobile Button Position */}
-                <div className="pointer-events-auto absolute left-0 top-[88%] flex w-full justify-center px-5 md:hidden">
+                <div className="pointer-events-auto absolute left-0 top-[88%] flex w-full justify-center px-3 sm:px-5 md:hidden">
 
-                    <div className="flex w-full max-w-[340px] items-center justify-center gap-3">
+                    <div className="flex w-full max-w-[340px] items-center justify-center gap-2 sm:gap-3">
 
                         {/* Call Now */}
                         <a
                             href={`tel:+${phone}`}
-                            className="group inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#c8102e] px-3 text-xs font-bold text-white shadow-[0_6px_20px_rgba(200,16,46,0.3)] transition-all active:scale-95"
+                            className="group inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#c8102e] px-2 text-[11px] font-bold text-white shadow-[0_6px_20px_rgba(200,16,46,0.3)] transition-all active:scale-95 sm:gap-2 sm:px-3 sm:text-xs"
                         >
                             <Phone size={16} />
                             Call Now
@@ -102,7 +102,7 @@ export default function InquiryBanner() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-white/40 bg-black/80 px-3 text-xs font-bold text-white backdrop-blur-md transition-all active:scale-95"
+                            className="group inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-md border border-white/40 bg-black/80 px-2 text-[11px] font-bold text-white backdrop-blur-md transition-all active:scale-95 sm:gap-2 sm:px-3 sm:text-xs"
                         >
                             <FaWhatsapp size={17} className="text-[#25D366]" />
                             WhatsApp

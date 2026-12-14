@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -11,15 +10,8 @@ import {
     Building2,
     Send,
     Loader2,
-    CheckCircle2,
-    ShieldCheck,
 } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
 import axios from "axios";
-import "swiper/css";
-import "swiper/css/navigation";
-import Image from "next/image";
 import ProductsSection from "./ProductsSection";
 
 const stats = [
@@ -73,7 +65,6 @@ export default function AboutInquiry() {
             [name]: value,
         }));
     };
-
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -137,10 +128,8 @@ Contact: ${phone}`;
                 whatsappText
             )}`;
 
-            // Reset the form after successful submission
             setForm(initialForm);
 
-            // Redirect directly to WhatsApp without a blank tab
             window.location.assign(whatsappUrl);
 
         } catch (error) {
@@ -158,36 +147,42 @@ Contact: ${phone}`;
         }
     };
 
-
     return (
-        <section id="about-inquiry" ref={ref}
-            className="relative overflow-hidden bg-[#f8f8f8] py-10 lg:py-15"
+        <section
+            id="about-inquiry"
+            className="relative overflow-hidden bg-[#f8f8f8] py-7 sm:py-10 lg:py-15"
         >
-            {/* Background decoration */}
+            {/* Background Decoration */}
             <div className="pointer-events-none absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-red-500/[0.035] blur-[100px]" />
 
-            <div className="relative mx-auto max-w-[1500px] px-0 sm:px-8 lg:px-12">
-                <div className="grid items-start gap-5 lg:grid-cols-[1fr_0.9fr] lg:gap-16 xl:gap-20">
-                    <div className="sm:px-0 px-3">
+            <div className="relative mx-auto w-full max-w-[1500px] px-3 sm:px-8 lg:px-12">
+
+                <div className="grid min-w-0 grid-cols-1 items-start gap-7 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16 xl:gap-20">
+
+                    {/* About Content */}
+                    <div className="min-w-0">
+
                         {/* Eyebrow */}
-                        <div className="mb-2 flex items-center gap-3">
-                            <span className="h-[2px] w-10 bg-[#DC2626]" />
-                            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#DC2626]">
+                        <div className="mb-3 flex items-center gap-2 sm:gap-3">
+                            <span className="h-[2px] w-7 shrink-0 bg-[#DC2626] sm:w-10" />
+
+                            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#DC2626] sm:text-xs sm:tracking-[0.22em]">
                                 About Our Company
                             </span>
                         </div>
 
                         {/* Heading */}
-                        <h2 className="text-[36px] font-bold leading-[1.15] tracking-[-0.045em] text-[#111111] sm:text-[44px]">
-                            Leading Airless Painting Machine
-                            <br />
-                            <span className="text-[#DC2626]">
+                        <h2 className="text-[clamp(26px,6.5vw,34px)] font-bold leading-[1.2] tracking-[-0.04em] text-[#111111] sm:text-[38px] lg:text-[44px] lg:leading-[1.15]">
+                            Leading Airless Painting Machine{" "}
+
+                            <span className="text-[#DC2626] sm:block">
                                 Manufacturer & Wholesaler.
                             </span>
                         </h2>
 
                         {/* Description */}
-                        <div className="mt-5 max-w-[650px] space-y-2 text-[15px] leading-[1.9] text-neutral-600">
+                        <div className="mt-3 max-w-[650px] space-y-3 text-[13px] leading-[1.8] text-neutral-600 sm:mt-5 sm:text-[15px] sm:leading-[1.9]">
+
                             <p>
                                 At{" "}
                                 <strong className="font-semibold text-[#111111]">
@@ -199,7 +194,7 @@ Contact: ${phone}`;
                                 superior performance, efficiency, and durability.
                             </p>
 
-                            <p className="sm:block hidden">
+                            <p className="hidden sm:block">
                                 With years of industry expertise, we have
                                 established ourselves as a reliable Airless
                                 Painting Machine Wholesaler and supplier,
@@ -207,35 +202,41 @@ Contact: ${phone}`;
                                 and construction needs across the market.
                             </p>
 
-                            <p className="sm:block hidden">
+                            <p className="hidden sm:block">
                                 Our advanced Airless Painting Machines are
                                 engineered to provide smooth, uniform coating
                                 with high transfer efficiency, reducing paint
                                 wastage and ensuring a professional finish
                                 every time.
                             </p>
+
                         </div>
 
-                        {/* Animated Stats */}
-                        <div className="mt-5 grid grid-cols-3 gap-2 border-t border-neutral-200 pt-5 sm:gap-5">
+                        {/* Animated Statistics */}
+                        <div
+                            ref={ref}
+                            className="mt-5 grid grid-cols-3 gap-0 border-y border-neutral-200 py-4 sm:gap-5 sm:border-b-0 sm:py-5"
+                        >
                             {stats.map((stat, index) => {
                                 const Icon = stat.icon;
 
                                 return (
                                     <div
-                                        key={index}
-                                        className={`relative ${index !== 0
-                                            ? "border-l border-neutral-200 pl-3 sm:pl-6"
-                                            : ""
-                                            }`}
+                                        key={stat.label}
+                                        className={`relative flex min-w-0 flex-col items-center px-1 text-center sm:items-start sm:px-0 sm:text-left ${
+                                            index !== 0
+                                                ? "border-l border-neutral-200 sm:pl-6"
+                                                : ""
+                                        }`}
                                     >
-                                        <Icon
-                                            size={23}
-                                            strokeWidth={1.7}
-                                            className="mb-4 text-[#DC2626]"
-                                        />
+                                        <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 sm:mb-4 sm:h-auto sm:w-auto sm:rounded-none sm:bg-transparent">
+                                            <Icon
+                                                strokeWidth={1.7}
+                                                className="h-5 w-5 text-[#DC2626] sm:h-[23px] sm:w-[23px]"
+                                            />
+                                        </div>
 
-                                        <div className="flex gap-1 items-baseline text-[32px] font-bold leading-none tracking-[-0.05em] text-[#111111]">
+                                        <div className="flex items-baseline justify-center gap-0.5 text-[28px] font-bold leading-none tracking-[-0.05em] text-[#111111] sm:justify-start sm:gap-1 sm:text-[32px]">
                                             {inView ? (
                                                 <CountUp
                                                     end={stat.number}
@@ -251,7 +252,7 @@ Contact: ${phone}`;
                                             </span>
                                         </div>
 
-                                        <p className="mt-1 max-w-[140px] text-xs font-medium leading-5 text-neutral-500">
+                                        <p className="mt-2 max-w-[140px] text-[10px] font-medium leading-[1.4] text-neutral-500 sm:mt-1 sm:text-xs sm:leading-5">
                                             {stat.label}
                                         </p>
                                     </div>
@@ -259,65 +260,75 @@ Contact: ${phone}`;
                             })}
                         </div>
 
-                        {/* Bottom */}
-                        <div className="mt-5 flex items-center gap-3 border-t border-neutral-200 pt-5">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DC2626]/30 text-[#DC2626]">
-                                <ArrowUpRight size={19} />
+                        {/* Bottom Tagline */}
+                        <div className="mt-4 flex items-center gap-2.5 sm:mt-5 sm:gap-3 sm:border-t sm:border-neutral-200 sm:pt-5">
+
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DC2626]/30 text-[#DC2626] sm:h-10 sm:w-10">
+                                <ArrowUpRight size={18} />
                             </span>
 
-                            <p className="text-sm font-medium text-neutral-600">
+                            <p className="text-xs font-medium leading-5 text-neutral-600 sm:text-sm">
                                 Quality Equipment. Reliable Performance.
                                 Lasting Solutions.
                             </p>
+
                         </div>
                     </div>
 
-                    <div className="sm:hidden block">
+                    {/* Products Section - Mobile Only */}
+                    <div className="-mx-3 min-w-0 overflow-hidden sm:hidden">
                         <ProductsSection />
                     </div>
 
+                    {/* Inquiry Form */}
                     <div
-                        className="scroll-mt-24 sm:mx-0 mx-3 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.07)]"
+                        id="inquiry-form"
+                        className="min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_15px_40px_rgba(0,0,0,0.06)] sm:rounded-2xl sm:shadow-[0_25px_80px_rgba(0,0,0,0.07)]"
                     >
+
                         {/* Form Header */}
-                        <div className="relative overflow-hidden bg-[#111111] px-7 py-6 text-white sm:px-10">
-                            <div className="absolute -right-12 -top-20 h-52 w-52 rounded-full bg-[#DC2626]/20 blur-[60px]" />
+                        <div className="relative overflow-hidden bg-[#111111] px-4 py-5 text-white sm:px-10 sm:py-6">
+
+                            <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full bg-[#DC2626]/20 blur-[60px]" />
 
                             <div className="relative">
-                                <div className="mb-4 flex items-center gap-3">
-                                    <span className="h-px w-8 bg-[#DC2626]" />
-                                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#f87171]">
+
+                                <div className="mb-2 flex items-center gap-2 sm:mb-4 sm:gap-3">
+
+                                    <span className="h-px w-6 bg-[#DC2626] sm:w-8" />
+
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f87171] sm:text-xs">
                                         Quick Inquiry
                                     </span>
+
                                 </div>
 
-                                <h3 className="text-3xl font-bold tracking-tight sm:text-[36px]">
+                                <h3 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[36px]">
                                     Get Your{" "}
                                     <span className="text-[#ef4444]">
                                         Best Quote.
                                     </span>
                                 </h3>
 
-                                {/* <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">
-                                    Looking for an airless painting machine?
-                                    Share your requirements and our team will
-                                    get in touch with you.
-                                </p> */}
                             </div>
                         </div>
 
                         {/* Form Body */}
                         <form
                             onSubmit={handleSubmit}
-                            className="space-y-6 p-6"
+                            className="space-y-4 p-4 sm:space-y-6 sm:p-6"
                         >
-                            <div className="grid gap-5 sm:grid-cols-2">
+
+                            {/* Name and Email */}
+                            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-5">
+
                                 <FormInput
                                     label="Full Name"
                                     name="name"
                                     placeholder="Your full name"
                                     value={form.name}
                                     onChange={handleChange}
+                                    autoComplete="name"
                                     required
                                 />
 
@@ -328,29 +339,37 @@ Contact: ${phone}`;
                                     placeholder="Your email address"
                                     value={form.email}
                                     onChange={handleChange}
+                                    autoComplete="email"
                                     required
                                 />
+
                             </div>
 
-                            <div className="grid gap-5 sm:grid-cols-2">
+                            {/* Phone and Product */}
+                            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-5">
+
                                 <FormInput
                                     label="Phone Number"
                                     name="phone"
                                     type="tel"
-                                    placeholder="Enter your phone number"
+                                    placeholder="Your phone number"
                                     value={form.phone}
                                     onChange={handleChange}
+                                    autoComplete="tel"
                                     required
                                 />
 
-                                {/* Product */}
-                                <div>
+                                {/* Product Selection */}
+                                <div className="min-w-0">
+
                                     <label
                                         htmlFor="product"
-                                        className="mb-2 block text-sm font-semibold text-[#222222]"
+                                        className="mb-1.5 block text-xs font-semibold text-[#222222] sm:mb-2 sm:text-sm"
                                     >
                                         Product Interested In{" "}
-                                        <span className="text-[#DC2626]">*</span>
+                                        <span className="text-[#DC2626]">
+                                            *
+                                        </span>
                                     </label>
 
                                     <select
@@ -359,38 +378,47 @@ Contact: ${phone}`;
                                         required
                                         value={form.product}
                                         onChange={handleChange}
-                                        className="h-[54px] w-full rounded-lg border border-neutral-200 bg-[#fafafa] px-4 text-sm text-[#333333] outline-none transition focus:border-[#DC2626] focus:ring-2 focus:ring-red-500/10"
+                                        className="h-12 w-full min-w-0 rounded-lg border border-neutral-200 bg-[#fafafa] px-3 text-base text-[#333333] outline-none transition focus:border-[#DC2626] focus:ring-2 focus:ring-red-500/10 sm:h-[54px] sm:px-4 sm:text-sm"
                                     >
                                         <option value="">
                                             Select a Product
                                         </option>
+
                                         <option value="Airless Painting Machine">
                                             Airless Painting Machine
                                         </option>
+
                                         <option value="Electric Airless Paint Sprayer">
                                             Electric Airless Paint Sprayer
                                         </option>
+
                                         <option value="Industrial Painting Equipment">
                                             Industrial Painting Equipment
                                         </option>
+
                                         <option value="Painting Machine Accessories">
                                             Painting Machine Accessories
                                         </option>
+
                                         <option value="Other">
                                             Other
                                         </option>
                                     </select>
+
                                 </div>
                             </div>
 
                             {/* Message */}
-                            <div>
+                            <div className="min-w-0">
+
                                 <label
                                     htmlFor="message"
-                                    className="mb-2 block text-sm font-semibold text-[#222222]"
+                                    className="mb-1.5 block text-xs font-semibold text-[#222222] sm:mb-2 sm:text-sm"
                                 >
                                     Your Requirements{" "}
-                                    <span className="text-[#DC2626]">*</span>
+                                    <span className="text-[#DC2626]">
+                                        *
+                                    </span>
                                 </label>
 
                                 <textarea
@@ -401,48 +429,56 @@ Contact: ${phone}`;
                                     placeholder="Tell us about your product requirements, quantity, or any questions..."
                                     value={form.message}
                                     onChange={handleChange}
-                                    className="w-full resize-none rounded-lg border border-neutral-200 bg-[#fafafa] px-4 py-4 text-sm text-[#333333] outline-none transition focus:border-[#DC2626] focus:ring-2 focus:ring-red-500/10"
+                                    className="block min-h-[100px] w-full resize-none rounded-lg border border-neutral-200 bg-[#fafafa] px-3 py-3 text-base leading-6 text-[#333333] outline-none transition focus:border-[#DC2626] focus:ring-2 focus:ring-red-500/10 sm:px-4 sm:py-4 sm:text-sm"
                                 />
+
                             </div>
 
-                            {/* Status */}
+                            {/* Submission Status */}
                             {status.message && (
                                 <div
                                     role="status"
-                                    className={`rounded-lg px-4 py-3 text-sm ${status.type === "success"
-                                        ? "bg-green-50 text-green-700"
-                                        : "bg-red-50 text-red-700"
-                                        }`}
+                                    className={`break-words rounded-lg px-3 py-3 text-xs leading-5 sm:px-4 sm:text-sm ${
+                                        status.type === "success"
+                                            ? "bg-green-50 text-green-700"
+                                            : "bg-red-50 text-red-700"
+                                    }`}
                                 >
                                     {status.message}
                                 </div>
                             )}
 
-                            {/* Submit */}
+                            {/* Submit Button */}
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="group flex h-[56px] w-full items-center justify-center gap-3 rounded-lg bg-[#DC2626] px-6 text-sm font-bold text-white shadow-[0_8px_25px_rgba(220,38,38,0.2)] transition-all duration-300 hover:bg-[#111111] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                                className="group flex h-[50px] w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-3 text-[13px] font-bold text-white shadow-[0_8px_25px_rgba(220,38,38,0.2)] transition-all duration-300 hover:bg-[#111111] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 sm:h-[56px] sm:gap-3 sm:px-6 sm:text-sm"
                             >
                                 {loading ? (
                                     <>
                                         <Loader2
-                                            size={19}
-                                            className="animate-spin"
+                                            size={18}
+                                            className="shrink-0 animate-spin"
                                         />
                                         Submitting...
                                     </>
                                 ) : (
                                     <>
                                         <Send
-                                            size={18}
-                                            className="transition-transform group-hover:translate-x-1"
+                                            size={17}
+                                            className="shrink-0 transition-transform group-hover:translate-x-1"
                                         />
+
                                         Submit Your Inquiry
-                                        <ArrowUpRight size={18} />
+
+                                        <ArrowUpRight
+                                            size={17}
+                                            className="shrink-0"
+                                        />
                                     </>
                                 )}
                             </button>
+
                         </form>
                     </div>
                 </div>
@@ -458,17 +494,22 @@ function FormInput({
     placeholder,
     value,
     onChange,
+    autoComplete,
     required = false,
 }) {
     return (
-        <div>
+        <div className="min-w-0">
+
             <label
                 htmlFor={name}
-                className="mb-2 block text-sm font-semibold text-[#222222]"
+                className="mb-1.5 block text-xs font-semibold text-[#222222] sm:mb-2 sm:text-sm"
             >
                 {label}
+
                 {required && (
-                    <span className="ml-1 text-[#DC2626]">*</span>
+                    <span className="ml-1 text-[#DC2626]">
+                        *
+                    </span>
                 )}
             </label>
 
@@ -479,9 +520,11 @@ function FormInput({
                 placeholder={placeholder}
                 value={value}
                 onChange={onChange}
+                autoComplete={autoComplete}
                 required={required}
-                className="h-[54px] w-full rounded-lg border border-neutral-200 bg-[#fafafa] px-4 text-sm text-[#333333] outline-none transition focus:border-[#DC2626] focus:ring-2 focus:ring-red-500/10"
+                className="h-12 w-full min-w-0 rounded-lg border border-neutral-200 bg-[#fafafa] px-3 text-base text-[#333333] outline-none transition placeholder:text-neutral-400 focus:border-[#DC2626] focus:ring-2 focus:ring-red-500/10 sm:h-[54px] sm:px-4 sm:text-sm"
             />
+
         </div>
     );
 }

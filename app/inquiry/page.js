@@ -11,7 +11,7 @@ import VideosSection from "@/components/inquiry/VideosSection";
 
 export default function Page() {
     return (
-        <main>
+        <main className="overflow-x-hidden">
             <Navbar />
             <InquiryBanner />
             <AboutInquiry />

@@ -11,13 +11,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 
 const categories = [
-    {
-        id: 1,
-        name: "Eco Pro Plus",
-        products: 30,
-        img: "/cat/airlesspainting.webp",
-        hoverImg: "/cat/6.webp",
-    },
+   
     {
         id: 2,
         name: "Airless Wall Putty Spray Machines",
@@ -38,6 +32,13 @@ const categories = [
         products: 37,
         img: "/cat/kerb-removebg-preview.webp",
         hoverImg: "/22.webp",
+    },
+     {
+        id: 1,
+        name: "Eco Pro Plus",
+        products: 30,
+        img: "/cat/airlesspainting.webp",
+        hoverImg: "/cat/6.webp",
     },
     {
         id: 5,
@@ -96,7 +97,7 @@ export default function CategorySection() {
             >
                 <div className="mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-12">
                     {/* Heading */}
-                    <div className="mb-5 flex items-end justify-between gap-4 sm:mb-10">
+                    <div className="mb-5 flex flex-col items-start gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <div className="mb-2 flex items-center gap-3">
                                 <span className="h-[2px] w-8 bg-[#c8102e]" />
@@ -106,18 +107,18 @@ export default function CategorySection() {
                                 </span>
                             </div>
 
-                            <h2 className="text-3xl font-bold tracking-[-0.04em] text-[#111111] sm:text-4xl lg:text-5xl">
+                            <h2 className="text-[28px] font-bold leading-tight tracking-[-0.04em] text-[#111111] sm:text-4xl lg:text-5xl">
                                 Explore Our{" "}
                                 <span className="text-[#c8102e]">Categories</span>
                             </h2>
                         </div>
 
                         {/* Swiper Navigation */}
-                        <div className="sm:flex hidden shrink-0 items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2">
                             <button
                                 type="button"
                                 aria-label="Previous categories"
-                                className="category-prev flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-[#111111] transition-all hover:border-[#c8102e] hover:bg-[#c8102e] hover:text-white sm:h-11 sm:w-11"
+                                className="category-prev flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-[#111111] transition-all hover:border-[#c8102e] hover:bg-[#c8102e] hover:text-white sm:h-11 sm:w-11"
                             >
                                 <ArrowLeft size={18} />
                             </button>
@@ -125,7 +126,7 @@ export default function CategorySection() {
                             <button
                                 type="button"
                                 aria-label="Next categories"
-                                className="category-next flex h-10 w-10 items-center justify-center rounded-full bg-[#c8102e] text-white transition-all hover:bg-[#111111] sm:h-11 sm:w-11"
+                                className="category-next flex h-9 w-9 items-center justify-center rounded-full bg-[#c8102e] text-white transition-all hover:bg-[#111111] sm:h-11 sm:w-11"
                             >
                                 <ArrowRight size={18} />
                             </button>
@@ -136,7 +137,7 @@ export default function CategorySection() {
                     <Swiper
                         modules={[Navigation, Autoplay]}
                         spaceBetween={12}
-                        slidesPerView={2}
+                        slidesPerView={1.15}
                         navigation={{
                             prevEl: ".category-prev",
                             nextEl: ".category-next",
@@ -148,6 +149,10 @@ export default function CategorySection() {
                         }}
                         loop={true}
                         breakpoints={{
+                            480: {
+                                slidesPerView: 2,
+                                spaceBetween: 12,
+                            },
                             640: {
                                 slidesPerView: 3,
                                 spaceBetween: 16,

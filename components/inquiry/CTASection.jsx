@@ -27,14 +27,14 @@ export default function CTASection() {
                     <div className="relative flex items-center justify-center">
                         <div className="absolute h-[230px] w-[230px] rounded-full bg-white/10 blur-3xl sm:h-[350px] sm:w-[350px]" />
 
-                        <div className="relative h-[240px] w-full max-w-[450px] sm:h-[350px] lg:h-[400px]">
+                        <div className="relative h-[260px] w-full max-w-[450px] sm:h-[350px] lg:h-[400px]">
                             <Image
-                                src="/cat/1.webp"
+                                src="/combine-kerb2.webp"
                                 alt="Vands Airless Painting Machine"
                                 fill
                                 priority={false}
                                 sizes="(max-width: 1023px) 100vw, 450px"
-                                className="object-contain drop-shadow-[0_25px_30px_rgba(0,0,0,0.25)]"
+                                className="object-cover drop-shadow-[0_25px_30px_rgba(0,0,0,0.25)]"
                             />
                         </div>
                     </div>
@@ -51,7 +51,7 @@ export default function CTASection() {
                         </div>
 
                         {/* Heading */}
-                        <h2 className="max-w-[700px] text-3xl font-bold leading-[1.15] tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl xl:text-[56px]">
+                        <h2 className="max-w-[700px] text-[28px] font-bold leading-[1.15] tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl xl:text-[56px]">
                             Looking for the Right
                             <span className="block text-white/85">
                                 Painting Machine?
@@ -67,12 +67,12 @@ export default function CTASection() {
                         </p>
 
                         {/* Buttons */}
-                        <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4 lg:justify-start">
+                        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4 lg:justify-start">
 
                             {/* Call Button */}
                             <a onClick={() => handleCallClick({ source: "Website about page", obj: "N/A" })}
                                 href={`tel:+${phone}`}
-                                className="group inline-flex text-nowrap  min-h-[52px] items-center justify-center gap-3 rounded-md bg-white px-6 py-3.5 text-sm font-bold text-[#c8102e] transition-all duration-300 hover:-translate-y-1 hover:bg-[#111111] hover:text-white sm:px-8"
+                                className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md bg-white px-5 py-3.5 text-sm font-bold text-[#c8102e] transition-all duration-300 hover:-translate-y-1 hover:bg-[#111111] hover:text-white sm:gap-3 sm:px-8"
                             >
                                 <Phone size={19} />
                                 Call Now
@@ -89,7 +89,7 @@ export default function CTASection() {
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-md border-2 border-white bg-transparent px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#c8102e] sm:px-8"
+                                className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md border-2 border-white bg-transparent px-5 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#c8102e] sm:gap-3 sm:px-8"
                             >
                                 <FaWhatsapp size={19} />
                                 WhatsApp

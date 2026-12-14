@@ -157,7 +157,7 @@ export default function VideosSection() {
             <div className="mx-auto max-w-[1500px] px-3 sm:px-8 lg:px-12">
 
                 {/* Heading */}
-                <div className="mb-7 flex items-end justify-between gap-4 sm:mb-10">
+                <div className="mb-7 flex flex-col items-start gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
 
                     <div>
                         <div className="mb-3 flex items-center gap-3">
@@ -168,7 +168,7 @@ export default function VideosSection() {
                             </span>
                         </div>
 
-                        <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#111111] sm:text-4xl lg:text-5xl">
+                        <h2 className="text-[26px] font-bold leading-tight tracking-[-0.04em] text-[#111111] sm:text-4xl lg:text-5xl">
                             Watch Our{" "}
                             <span className="text-[#c8102e]">
                                 Machines in Action
@@ -202,7 +202,7 @@ export default function VideosSection() {
                 <div className="lg:hidden">
                     <Swiper
                         modules={[Navigation]}
-                        slidesPerView={2}
+                        slidesPerView={1.15}
                         spaceBetween={10}
                         navigation={{
                             prevEl: prevRef.current,
@@ -214,6 +214,10 @@ export default function VideosSection() {
                         }}
                         loop={true}
                         breakpoints={{
+                            480: {
+                                slidesPerView: 2,
+                                spaceBetween: 12,
+                            },
                             640: {
                                 slidesPerView: 2,
                                 spaceBetween: 18,
