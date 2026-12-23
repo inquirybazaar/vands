@@ -3198,6 +3198,8 @@ export const categories = [
             metaDescription:
               "Buy POLYCOAT Spray Machine with 6kW heating power, 250 Bar pressure, and 1:1 mixing ratio. Ideal for polyurea, polyurethane, waterproofing, and industrial coating applications.",
 
+            price: "8,25,000",
+            oldPrice: "8,55,000",
             description: [
               { type: "h2", text: "Overview" },
               {
@@ -3287,7 +3289,9 @@ export const categories = [
 
             metaDescription:
               "Buy HYDROCOAT Spray Machine with 18kW heating power, hydraulic drive, 250 Bar pressure, and 1:1 mixing ratio. Ideal for polyurea, polyurethane, and industrial coating applications.",
-
+            
+            price: "8,34,000",
+            oldPrice: "8,65,000",
             description: [
               { type: "h2", text: "Overview" },
               {
@@ -3715,6 +3719,9 @@ export const categories = [
             metaTitle: "Kerb Painting Machine Manufacturer India | Vands",
             metaDescription:
               "Buy a high-performance Kerb Painting Machine from Vands Engineering Solutions. Honda engine, 3300 PSI pressure and airless spray technology for road marking projects.",
+
+            price: "3,95,000",
+            oldPrice:"4,20,000",
 
             description: [
               { type: "h2", text: "Overview" },
